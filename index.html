@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>All-Grades AI Math Tutor</title>
+
+<style>
+body {
+font-family: Arial, sans-serif;
+background: #f4f6f8;
+margin: 0;
+}
+
+header {
+background: #2563eb;
+color: white;
+padding: 20px;
+text-align: center;
+}
+
+.container {
+max-width: 950px;
+margin: 30px auto;
+background: white;
+padding: 25px;
+border-radius: 8px;
+box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+input {
+width: 100%;
+padding: 12px;
+font-size: 16px;
+margin-bottom: 10px;
+}
+
+button {
+width: 100%;
+padding: 12px;
+font-size: 16px;
+background: #2563eb;
+color: white;
+border: none;
+cursor: pointer;
+border-radius: 5px;
+}
+
+button:hover {
+background: #1e40af;
+}
+
+#result {
+margin-top: 25px;
+line-height: 1.7;
+}
+
+.section {
+margin-top: 25px;
+}
+
+.tip {
+background: #e9f2ff;
+padding: 10px;
+border-left: 4px solid #2563eb;
+margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>📘 All-Grades Math Tutor</h1>
+<p>Search any math topic — from basics to advanced</p>
+</header>
+
+<div class="container">
+<input id="topic" placeholder="Example: fractions, slope, quadratic equations">
+<button onclick="teach()">Learn</button>
+
+<div id="result"></div>
+</div>
+
+<script>
+function teach() {
+const topic = document.getElementById("topic").value.toLowerCase();
+const result = document.getElementById("result");
+
+let lesson = "";
+
+if (topic.includes("fraction")) {
+lesson = `
+<h2>Fractions</h2>
+
+<div class="section">
+<h3>🟢 Basic (Elementary)</h3>
+<p>A fraction shows a part of a whole.</p>
+<p><strong>Example:</strong> 1/2 means 1 out of 2 equal parts.</p>
+</div>
+
+<div class="section">
+<h3>🟡 Intermediate (Middle School)</h3>
+<p>Fractions can be added, subtracted, multiplied, and divided.</p>
+<p><strong>Example:</strong> 1/2 + 1/4 = 3/4</p>
+</div>
+
+<div class="section">
+<h3>🔵 Advanced (High School)</h3>
+<p>Fractions relate to ratios, proportions, and rational expressions.</p>
+<p><strong>Example:</strong> (x/2) + (x/4) = 3x/4</p>
+</div>
+
+<div class="tip">🧠 Memory Tip: Fractions = pieces of something real (pizza, pie, bars)</div>
+
+<h3>Practice</h3>
+<p>1) What does 3/5 represent?</p>
+<p><strong>Answer:</strong> 3 parts out of 5 equal parts.</p>
+`;
+}
+
+else if (topic.includes("slope")) {
+lesson = `
+<h2>Slope</h2>
+
+<div class="section">
+<h3>🟢 Basic</h3>
+<p>Slope tells how steep a line is.</p>
+<p>Up = positive, Down = negative.</p>
+</div>
+
+<div class="section">
+<h3>🟡 Intermediate</h3>
+<p>Slope = rise / run.</p>
+<p><strong>Example:</strong> Up 4, right 2 → slope = 2</p>
+</div>
+
+<div class="section">
+<h3>🔵 Advanced</h3>
+<p>Slope is the coefficient of x in y = mx + b.</p>
+<p><strong>Example:</strong> y = -3x + 5</p>
+</div>
+
+<div class="tip">🧠 Memory Tip: Rise = up/down, Run = left/right</div>
+
+<h3>Practice</h3>
+<p>1) What is the slope of y = 4x − 1?</p>
+<p><strong>Answer:</strong> 4</p>
+`;
+}
+
+else if (topic.includes("quadratic")) {
+lesson = `
+<h2>Quadratic Equations</h2>
+
+<div class="section">
+<h3>🟢 Basic</h3>
+<p>Quadratics include x².</p>
+<p>Graphs make a U-shape.</p>
+</div>
+
+<div class="section">
+<h3>🟡 Intermediate</h3>
+<p>Standard form: ax² + bx + c = 0</p>
+<p><strong>Example:</strong> x² + 3x + 2 = 0</p>
+</div>
+
+<div class="section">
+<h3>🔵 Advanced</h3>
+<p>Solve using factoring, completing the square, or quadratic formula.</p>
+<p><strong>Formula:</strong> x = (-b ± √(b² − 4ac)) / 2a</p>
+</div>
+
+<div class="tip">🧠 Memory Tip: Quadratic graphs always curve</div>
+
+<h3>Practice</h3>
+<p>1) Is x² − 7 = 0 a quadratic?</p>
+<p><strong>Answer:</strong> Yes</p>
+`;
+}
+
+else {
+lesson = `
+<h2>AI-Powered Learning</h2>
+<p>This demo includes sample topics.</p>
+
+<div class="tip">
+🚀 When AI is connected, this tutor will teach
+<strong>ANY math topic at ALL grade levels</strong>.
+</div>
+
+<p>Try searching:</p>
+<ul>
+<li>Fractions</li>
+<li>Slope</li>
+<li>Quadratic equations</li>
+</ul>
+`;
+}
+
+result.innerHTML = lesson;
+}
+</script>
+
+</body>
+</html>
